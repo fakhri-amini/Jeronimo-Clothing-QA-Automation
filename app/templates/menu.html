@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Jeronimo Clothing - Menu</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    </head>
+
+    <body>
+
+        <div class="menu-container">
+            <h2 id="menu-title">Clothing Menu</h2>
+
+            <div class="menu-actions">
+                
+                <a href="/cart" id="view-cart-btn" class="action-btn">View Cart</a>
+                
+                <a href="/logout" id="logout-btn" class="action-btn">Logout</a>
+            
+            </div>
+
+            <div class="product-grid">
+
+                {% for item in products %}
+
+                <div class="product-card" id="product- {{ item.id }}">
+
+                    <img src="{{ url_for('static', filename='images/' + item.image) }}" 
+                        class="product-image" 
+                        id="image-{{ item.id }}">
+
+                    <h3 class="product-name" id="name-{{ item.id }}">{{ item.nama_menu }}</h3>
+
+                    <p class="product-price" id="price-{{ item.id }}">
+                        Rp {{ item.harga }}
+                    </p>
+
+                    <button class="add-cart-btn"
+                            id="add-cart-{{ item.id }}"
+                            onclick="window.location.href='/add_to_cart/{{ item.id }}'">
+                        Add to Cart
+                    </button>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+            
+        </div>
+    </body>
+</html>
